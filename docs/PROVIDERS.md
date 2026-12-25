@@ -134,6 +134,20 @@ whose message says `Provider "<id>" is not enabled or configured.` comes from th
 gateway, not UberLLM: enable or configure the provider. Any other `404` means the
 model id is not on the list.
 
+### Example: a hosted gateway (Straitly)
+
+[Straitly](https://straitly.ai) is a hosted, prepaid gateway. It accepts OpenAI Chat
+Completions and Anthropic Messages through one key, so it works as a custom
+Anthropic-compatible provider.
+
+| Field | Value |
+|---|---|
+| Base URL | `https://api.straitly.ai/v1` |
+| API key | A Straitly key from https://straitly.ai/app/keys |
+
+Model ids are the exact ids from `GET /v1/models`, for example `claude-sonnet-5-5` or
+`deepseek/deepseek-v4-1-flash`. Accounts are prepaid and failed requests are not billed.
+
 Uploaded logos are stored locally in
 `~/.config/claude-code-provider-gateway/provider-logos/` (or the Windows
 `%APPDATA%` equivalent). API keys are stored in `secrets.enc.json`, not
